@@ -2,7 +2,7 @@
 
 - **For:** a small industrial company I co-own
 - **Stack:** Python, Playwright, the Claude API (a small model to screen, a large one to analyze), python-docx, SMTP, a weekly scheduled run
-- **Status:** scheduled weekly. Built on my own time.
+- **Status:** live, runs weekly. Built on my own time.
 - **Code:** the analysis pipeline is in [bid-scanner](https://github.com/ReadSunn/bid-scanner).
 
 ## The problem
