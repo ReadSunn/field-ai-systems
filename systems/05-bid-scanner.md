@@ -13,26 +13,27 @@ New public and private bid opportunities in Alaska show up as listings with plan
 
 ```mermaid
 flowchart LR
-  A[New listings and their documents] --> B[Tier 1: small model screens for relevance]
-  B --> C[Tier 2: large model reads the survivors in depth]
-  C --> D[Fit gate]
-  D --> E[Word briefing, ranked]
-  E --> F[Emailed to the partners]
+  A[New listings and their documents] --> B[Tier 1: small model, yes or no]
+  B --> C[Tier 2: large model reads the flagged ones in depth]
+  R[Fit rules] --> B
+  R --> C
+  C --> D[Word briefing, ranked by priority]
+  D --> E[Emailed to the partners]
 ```
 
-It runs in two tiers to keep the cost down. A small, fast model reads every listing and only answers whether this could involve our kind of work. Only what it flags goes on to the large model, which reads the specs and writes up the scope, bid date, owner and the catches.
+It runs in two tiers to keep the cost down. A small, fast model reads a short slice of every listing and answers yes or no. Only what it flags goes on to the large model, which reads the specs and writes up the scope, bid date, location and the catches.
 
-After that there's a fit gate written in plain language. The test is whether a small crew with rented equipment could do the work itself. Big federal programs that need engineer stamps, tank inspection certifications, bonding or certified welders are a pass. I plan to loosen the gate as the company grows.
+Both tiers work from the same fit rules, written in plain language. The test is whether a small crew with rented equipment could do the work itself. Big federal programs that need engineer stamps, tank inspection certifications, bonding or certified welders are a pass. I plan to loosen the rules as the company grows.
 
 It has two modes. The weekly run only looks at listings it hasn't seen before. A full scan rereads everything (244 projects at the last baseline) and takes an hour or two.
 
-What comes out is one ranked Word briefing, with anything due inside ten business days at the top.
+What comes out is one Word briefing ranked by priority, and the report script emails it to my partners and me. The unattended weekly run stops short of that because it isn't allowed to send anything. It logs the run, and when something survives it opens a review task for me with anything due inside ten business days at the top.
 
 ## What broke
 
 ### A broken API key looked like a quiet week
 
-The key in the config lost its first character. Tier 1 is built to flag a listing when it isn't sure, so every call errored, every project got flagged, and tier 2 found nothing relevant. The run finished and probably emailed my partners a briefing saying there was nothing to bid. That pattern is a check now. If everything's flagged and nothing's relevant, the run failed and the results don't get reported as real.
+The key in the config lost its first character. Tier 1 is built to flag a listing when it isn't sure, so every call errored, every project got flagged, and tier 2 found nothing relevant. The run finished and probably emailed my partners a briefing saying there was nothing to bid. That pattern is a check in the run procedure now. If everything's flagged and nothing's relevant, the run failed and the results don't get reported as real.
 
 ### "Logged in" was just a print statement
 
@@ -53,6 +54,12 @@ Later on I built a second copy of the scanner for my employer, scoped to its lin
 ### Long scans died halfway
 
 On the employer copy a full scan got killed twice, once when the tool that launched it restarted and once on a single enormous plan set PDF. That copy now checkpoints after every project so a restart picks back up, caps how long and how much it'll parse per document, and gets launched by the Windows Task Scheduler so it isn't a child of the tool that started it.
+
+### The cheap screen was making calls it couldn't make
+
+Two weekly runs in a row flagged nothing, so I ran some made-up listings through the screen to see what it does with a job that's an obvious fit. It turned down a small landfill liner job ten times out of ten, and when I asked it why it said an early-stage company couldn't meet the installer experience clause or get the bond. The rules tell it to pass on bonding a small crew can't get, but it decided on its own that this bond was too big, and it made up the experience part. Those are calls for my partners and me to make. When I gave the same listing to the large model it rated it high priority and listed both as things to verify before bidding.
+
+The fix I've tested is a second cheap question that only asks whether the work is one of our trades, and a listing goes on to the large model if either question says yes. It isn't in yet. The numbers are in the [bid-scanner README](https://github.com/ReadSunn/bid-scanner#where-its-wrong-right-now).
 
 ## Next
 
