@@ -4,7 +4,7 @@ Almost every real problem I've had with these systems was a run that failed and 
 
 ## Runs that said they worked
 
-The worst one was the bid scanner. The site started rejecting its login, the script printed "Logged in" anyway, found nothing, and reported "no new projects" for about four months before I caught it. It verifies the login now and exits with its own code when that fails, and zero results counts as a failure too.
+The worst one was the bid scanner. The site started rejecting its login, the script printed "Logged in" anyway, found nothing, and reported "no new projects". It was about four months before I caught it. For most of that stretch the weekly run wasn't even on a schedule, and I didn't notice that either. It verifies the login now and exits with its own code when that fails, and zero results counts as a failure too.
 
 I also had a nightly job fail eleven times with no alert because a network drive was unreachable. A "success" result in the scheduler turned out not to mean any work got done, so I go by what a run actually produced (rows written, files touched, a line in the log) instead of its exit status.
 
@@ -26,12 +26,12 @@ And one run told me it had written to a page when it hadn't. Everything reads ba
 
 ## Things that moved or disappeared
 
-Files vanished out of a synced folder twice, so there's a check that every registered task still has its file.
+Files vanished out of a synced folder twice, and a third time a sync rolled the folder back and it fixed itself. So there's a check that every registered task still has its file.
 
-During one long scan over a thousand files got moved by other people, and the first version logged all of them as unreadable. Not-found gets treated as moved now, and the files get linked back up by name, size and modified time.
+During one long scan over a thousand files got moved by a reorganization that was running at the same time, and the first version logged all of them as unreadable. Not-found gets treated as moved now, and the files get linked back up by name, size and modified time.
 
 When a whole shared drive drops, a simple loop will mark every remaining file as failed in a few seconds. So it checks that the root is reachable before it records any single failure.
 
 ## The check-in that said everything was fine
 
-One evening I checked on a long overnight job and it came back as running clean. It died 22 minutes later and sat dead for six and a half hours. Since then I don't trust a check-in on an unattended run. Something has to be watching it that can restart it, and that watcher has to be able to keep itself alive.
+One night a long overnight job checked in as running clean. It died 22 minutes later and sat dead for six and a half hours. Since then I don't trust a check-in on an unattended run. Something has to be watching it that can restart it, and that watcher has to be able to keep itself alive.

@@ -2,7 +2,7 @@
 
 - **For:** me
 - **Stack:** Claude (chat, scheduled tasks, custom skills), MCP connectors, an Obsidian vault served over MCP from a small server I host, Notion, Gmail and Google Calendar
-- **Status:** live. I rebuilt it from the ground up in October 2026 and it's in a proof run across a full rotation right now.
+- **Status:** live. I rebuilt it from the ground up in October 2026. The proof run across a full rotation ended December 11, 2026 and I haven't graded it yet.
 
 ## The problem
 
@@ -46,13 +46,13 @@ The Obsidian vault is the memory and knowledge layer, Notion is the action layer
 - The evening run files the day's voice captures and anything new into the vault and the task list. It only pushes when something needs me.
 - The monthly audit checks the whole system against a written checklist and tells me what drifted.
 - Every fact lives in one place. Facts that change go in memory, durable knowledge goes in the vault, decisions go in a decision log as one line with the reason, and tasks go in the task list. Anywhere else just links to it instead of keeping a copy.
-- A repeated procedure gets written down once as a skill. There are 24 so far, some adapted from other people's work. If I correct the same thing three times it gets promoted into a rule or a skill.
+- A repeated procedure gets written down once as a skill. There are 25 so far, some adapted from other people's work. If I correct the same thing three times it gets promoted into a rule or a skill.
 
 ## Rules it runs under
 
 - Nothing goes to another person without me reading it first. One line on the monthly checklist is that no sent message that month was written by a scheduled run.
 - It only stops for me when it has to. Every project starts with an interview that ends in a written definition of done, and after that the build runs straight through and only stops when something goes public, goes to another person, can't be undone or needs my eye on it.
-- I keep it to three active projects at most. Each one has a done-when, a kill-if, a next action and a hard stop date, and new ideas go to a parking lot with a cap on it.
+- I keep it to three active projects at most. Each one has a done-when, a kill-if, a next action and a hard stop date, and new ideas go to a parking lot with a cap on it. I've gone over the three once, on purpose.
 - Pushes to my phone are limited. I get one in the morning, one evening summary of the work drive run, and an evening wrap only when something needs me. Urgent ones are for a short list of reasons, three a day at most, and none overnight.
 - Tools other people use get changed on a copy first. It gets tested and swapped in one move, and the old version is kept so it can go right back.
 
@@ -66,7 +66,7 @@ I added it because more than once a fix has slid back to how it was before and n
 
 ### Task files vanished
 
-The definitions for my scheduled tasks lived in a cloud-synced folder, and files disappeared out of it twice. Every audit run now checks that each registered task still has a readable file.
+The definitions for my scheduled tasks lived in a cloud-synced folder, and files disappeared out of it twice. A third time a sync rolled the folder back, and that one fixed itself. Every audit run now checks that each registered task still has a readable file.
 
 ### A run said it wrote something and it hadn't
 

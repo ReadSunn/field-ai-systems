@@ -46,7 +46,7 @@ The bigger features each have a folder in the repo with the same four kinds of f
 
 1. A spec that says what it has to do in plain language.
 2. Build notes on what got built and the defaults that got picked.
-3. Grades. A separate agent that never saw the build reviews it against the spec, and it runs as many passes as it takes. The last two features took five each.
+3. Grades. A separate agent that never saw the build reviews it against the spec, and it runs as many passes as it takes. The last feature took five. The one before it passed on its third, and a follow-up to it took two more.
 4. Rulings on the questions the spec didn't answer, written down so they don't get argued twice.
 
 After that the pull request carries a checklist for before and after merging.

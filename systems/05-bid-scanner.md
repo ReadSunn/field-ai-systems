@@ -2,7 +2,7 @@
 
 - **For:** a small industrial company I co-own
 - **Stack:** Python, Playwright, the Claude API (a small model to screen, a large one to analyze), python-docx, SMTP, a weekly scheduled run
-- **Status:** live, runs weekly. Built on my own time.
+- **Status:** live. It's been on a weekly schedule since November 2026 and it has missed some weeks. Built on my own time. A new screen and new fit rules went live on December 14, 2026, and "What I built" below still describes the version before that. The last section has what changed.
 - **Code:** the analysis pipeline is in [bid-scanner](https://github.com/ReadSunn/bid-scanner).
 
 ## The problem
@@ -25,7 +25,7 @@ It runs in two tiers to keep the cost down. A small, fast model reads a short sl
 
 Both tiers work from the same fit rules, written in plain language. The test is whether a small crew with rented equipment could do the work itself. Big federal programs that need engineer stamps, tank inspection certifications, bonding or certified welders are a pass. I plan to loosen the rules as the company grows.
 
-It has two modes. The weekly run only looks at listings it hasn't seen before. A full scan rereads everything (244 projects at the last baseline) and takes an hour or two.
+It has two modes. The weekly run only looks at listings it hasn't seen before. A full scan rereads everything, a couple hundred listings, and takes a few hours.
 
 What comes out is one Word briefing ranked by priority, and the report script emails it to my partners and me. The unattended weekly run stops short of that because it isn't allowed to send anything. It logs the run, and when something survives it opens a review task for me with anything due inside ten business days at the top.
 
@@ -37,7 +37,7 @@ The key in the config lost its first character. Tier 1 is built to flag a listin
 
 ### "Logged in" was just a print statement
 
-The site started rejecting the saved login. The script printed "Logged in" no matter what, found no listings and reported "no new projects" every week. The last real results were in mid July and I didn't catch it until November. Now the script actually verifies the login and exits with its own code when it fails. A scan that finds zero projects exits with a different code and leaves the seen list alone. Every run writes a status file, and the scheduled task reads that file and doesn't just trust that the process exited.
+The site started rejecting the saved login. The script printed "Logged in" no matter what, found no listings and reported "no new projects". The last real results were in mid July and I didn't catch it until November. For most of that stretch the weekly run wasn't even on a schedule, and I didn't notice that either. Now the script actually verifies the login and exits with its own code when it fails. A scan that finds zero projects exits with a different code and leaves the seen list alone. Every run writes a status file, and the scheduled task reads that file and doesn't just trust that the process exited.
 
 ### Two copies drifted apart
 
@@ -59,7 +59,7 @@ On the employer copy a full scan got killed twice, once when the tool that launc
 
 Two weekly runs in a row flagged nothing, so I ran some made-up listings through the screen to see what it does with a job that's an obvious fit. It turned down a small landfill liner job ten times out of ten, and when I asked it why it said an early-stage company couldn't meet the installer experience clause or get the bond. The rules tell it to pass on bonding a small crew can't get, but it decided on its own that this bond was too big, and it made up the experience part. Those are calls for my partners and me to make. When I gave the same listing to the large model it rated it high priority and listed both as things to verify before bidding.
 
-The fix I've tested is a second cheap question that only asks whether the work is one of our trades, and a listing goes on to the large model if either question says yes. It isn't in yet. The numbers are in the [bid-scanner README](https://github.com/ReadSunn/bid-scanner#where-its-wrong-right-now).
+The first fix I tested was a second cheap question that only asks whether the work is one of our trades. What went in on December 14, 2026 was bigger. The screen got narrower and only asks whether a job is our kind of work, and bonding, experience, size and schedule go to the large model as flags on the job. Before the swap I ran all 178 open listings through the new screen and it kept 3. The old screen had kept none of them. I haven't proved every line of that plan yet, and the [plan](https://github.com/ReadSunn/bid-scanner/blob/main/plans/2026-12-09-first-screen-fix.md) says which ones are open. The numbers are in the [bid-scanner README](https://github.com/ReadSunn/bid-scanner#where-its-wrong-right-now). The public repo still has the old screen.
 
 ## Next
 

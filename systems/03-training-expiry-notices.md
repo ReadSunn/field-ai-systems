@@ -17,7 +17,7 @@ flowchart TD
   A[Weekly report from the training system] --> B[Scripts update the records workbook]
   B --> C{Days until expiry}
   C -->|45 and 30| D[Email the employee, copy safety]
-  C -->|15| E[Same, plus the supervisor]
+  C -->|14| E[Same, plus the supervisor]
   B --> F[Monday digest of expired and not met]
 ```
 

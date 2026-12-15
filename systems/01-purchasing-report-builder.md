@@ -10,7 +10,7 @@ Purchasing runs through an internal Power Apps app that a coworker built and own
 
 ## What I built
 
-There are two pieces. The first is a report builder workbook. One Office Script (about 700 lines) renders any of the report types from the data tables in the workbook, and a second smaller script loads those tables. The second piece is a flow that a button in the app kicks off with the user's filters.
+There are two pieces. The first is a report builder workbook. One Office Script (about 4,800 lines as of November 2026) renders any of the report types from the data tables in the workbook, and a second smaller script loads those tables. The second piece is a flow that a button in the app kicks off with the user's filters.
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ The flow only loads the data. The report itself gets drawn when the user clicks 
 
 One report was showing 4 purchase orders when there were only 3, and the grand total was many times what it should've been. Turned out the loader was writing every row it got from SQL into the data tables, voided ones included, and everything downstream counted them.
 
-I fixed it in the loader and left the 700-line render script alone. Every report's data goes through the loader, so dropping the dead rows there fixed all of them at once.
+I fixed it in the loader and left the render script alone. Every report's data goes through the loader, so dropping the dead rows there fixed all of them at once.
 
 The first fix didn't do anything though. The loader ran, the log showed it ran, and it dropped zero rows. I'd matched on a short list of exact column names like "Status" and "PO Status", and the real columns coming out of the stored procedures had other names that just ended in "Status". The second version treats any column named "status" or ending in " status" as a status column, and drops the row if any of them has a dead value. It skips names like "Status Date" on purpose. That one went out with 12 unit tests that run outside of Excel, including the real column names and a table with two status columns.
 

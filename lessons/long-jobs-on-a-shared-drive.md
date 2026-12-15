@@ -1,6 +1,6 @@
 # Long jobs on a shared drive
 
-These are my notes from reading about 100,000 files off a company file share from a remote site, over two days, while other people were working in the same folders.
+These are my notes from going through about 100,000 files on a company file share from a remote site, over two days, while other people were working in the same folders. About two thirds of them got opened and read. The photos, about 31,000 of them, only got cataloged from their metadata, and a few thousand files were skipped on purpose.
 
 ## The slow link
 

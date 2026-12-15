@@ -37,4 +37,4 @@ The rebuild starts from the other end. Before a single plan gets drafted, every 
 
 ## Running jobs against a shared drive
 
-Reading about 100,000 files off this drive taught me most of what's in [lessons/long-jobs-on-a-shared-drive.md](../lessons/long-jobs-on-a-shared-drive.md). The short version is the drive sits across a slow link, other people are working in it while the job runs, and anything that takes hours is going to get interrupted at least once.
+Going through about 100,000 files on this drive taught me most of what's in [lessons/long-jobs-on-a-shared-drive.md](../lessons/long-jobs-on-a-shared-drive.md). The short version is the drive sits across a slow link, other people are working in it while the job runs, and anything that takes hours is going to get interrupted at least once.
