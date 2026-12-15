@@ -1,8 +1,8 @@
 # Where the numbers come from
 
-This goes through the numbers in these write-ups that say how many, how long or how often something was, and where each one comes from. I went back through my records on December 15, 2026. Most held up. Some were rounder than the page made them sound. Some were wrong and I fixed them. Two I couldn't find a record for.
+This goes through the numbers in these write-ups that say how many, how long or how often something was, and where each one comes from. I went back through my records for most of them on December 15, 2026. Most held up. Some were rounder than the page made them sound. Some were wrong and I fixed them. Two I couldn't find a record for.
 
-I tried to get all of them. Numbers that only describe me or the page aren't here, like three partners, a three-week rotation or seven systems.
+I tried to get all the counts and times. Numbers that only describe me or the page aren't here, like three partners, a three-week rotation or seven systems. Loose words like "almost all", "most" and "weekly" aren't either.
 
 ## How to read the "Comes from" column
 
@@ -57,8 +57,8 @@ These were on the pages until December 15, 2026 and didn't match the record.
 |---|---|---|
 | A few hundred jobs | Counted | Counted in the pull on December 5, 2026. The exact count is in my run notes. |
 | 30 jobs flagged as suspect, all 30 fine, at least one real tie | Measured | Run notes from December 5, 2026. The pull got split in two by an app restart, and the 30 are across both halves. |
-| About 10 seconds a job with the pane showing, then 30 and 90 with it hidden | Measured | Timed over batches on December 5, 2026. The 30 is 61 jobs in 31 minutes and the 90 is 10 jobs in 15 minutes. |
-| About 9 seconds a job after the fix | Measured | 6 jobs in 54 seconds with the pane hidden, same day. |
+| About 10 seconds a job with the pane showing, then 30 and 90 with it hidden | Measured | Timed over batches of jobs on December 5, 2026. The batch counts are in my run notes. |
+| About 9 seconds a job after the fix | Measured | Timed over a short batch with the pane hidden, same day. |
 | About three quarters done when the app restarted | Counted | From the job count at the moment it restarted. |
 | Results to disk every 25 jobs | Setting | Planned for the next version. It isn't built. |
 | Totals matched to the hundredth of an hour at every hop | Measured | Compared at each hop on December 5, 2026. |
@@ -124,7 +124,7 @@ Except where a row says otherwise, these were counted from the repo on December 
 | 25 skills | Counted | Counted in my account on December 15, 2026. That's the 24 in my last backup plus one added since. |
 | Rebuilt in October 2026, proof run ended December 11, 2026 | Notes | The rebuild started October 3, 2026. The rotation the proof run covered was November 17 to December 11. |
 | Morning brief at 5:20 am, one evening summary, three urgent pushes a day at most | Setting | From the push rules I set in October 2026. |
-| Three active projects at most | Setting | It's a rule. I've gone over it at least once on purpose, in December 2026. |
+| Three active projects at most | Setting | It's a rule. My notes show one time I went over it on purpose, in December 2026. |
 | A correction I make three times gets promoted to a rule or a skill | Setting | It's a rule. |
 | The checklist has nine lines | Counted | Counted December 15, 2026. |
 | The brief on at least 27 of the last 30 days, a backup on at least 25 of the last 30 nights | Setting | Those are the pass marks on two of the lines. |
